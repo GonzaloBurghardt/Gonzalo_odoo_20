@@ -14,11 +14,82 @@
     </record>
 
 
+    <record model="ir.ui.view" id="tasks_gonzalo_form">
+      <field name="name">tasks_gonzalo form</field>
+      <field name="model">tasks_gonzalo.task</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+            </group>
+            <group>
+              <field name="start_date"/>
+              <field name="end_date"/>
+              <field name="id_done"/>
+              <field name="priority"/>
+              <field name="sprint_id"/>
+              <field name="technology_ids"  widget="many2many_tags"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+
+
+    <!-- Vista de lista de sprints -->
+    <record model="ir.ui.view" id="sprint_view_list">
+      <field name="name">tasks_gonzalo.sprint.list</field>
+      <field name="model">tasks_gonzalo.sprint</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="start_date"/>
+          <field name="end_date"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- Vista de formulario de sprints -->
+    <record model="ir.ui.view" id="sprint_view_form">
+      <field name="name">tasks_gonzalo.sprint.form</field>
+      <field name="model">tasks_gonzalo.sprint</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+              <field name="start_date"/>
+              <field name="end_date"/>
+            </group>
+            <field name="task_ids"/>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+
+
     <!-- actions opening views on models -->
 
     <record model="ir.actions.act_window" id="tasks_gonzalo.action_window">
-      <field name="name">tasks_gonzalo window</field>
+      <field name="name">Tareas</field>
       <field name="res_model">tasks_gonzalo.task</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="tasks_gonzalo.action_sprint">
+      <field name="name">Sprints</field>
+      <field name="res_model">tasks_gonzalo.sprint</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="tasks_gonzalo.action_technology">
+      <field name="name">Tecnologías</field>
+      <field name="res_model">tasks_gonzalo.technology</field>
       <field name="view_mode">list,form</field>
     </record>
 
@@ -30,6 +101,8 @@
 
     <!-- actions -->
     <menuitem name="Tareas" id="tasks_gonzalo.menu_1_list" parent="tasks_gonzalo.menu_1" action="tasks_gonzalo.action_window"/>
+    <menuitem name="Sprints" id="tasks_gonzalo.menu_2_sprint" parent="tasks_gonzalo.menu_1" action="tasks_gonzalo.action_sprint"/>
+    <menuitem name="Tecnologías" id="tasks_gonzalo.menu_2_technology" parent="tasks_gonzalo.menu_1" action="tasks_gonzalo.action_technology"/>
 
   </data>
 </odoo>
