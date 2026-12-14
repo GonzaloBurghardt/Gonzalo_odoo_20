@@ -27,6 +27,7 @@
               <field name="price"/>
               <field name="preparation_time"/>
               <field name="available"/>
+              <field name="category_id"/>
               <field name="menu_ids" widget="many2many_tags"/>
               <field name="ingredient_ids" widget="many2many_tags"/>
             </group>
