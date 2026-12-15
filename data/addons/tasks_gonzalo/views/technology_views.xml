@@ -1,0 +1,15 @@
+<odoo>
+  <data>
+
+    <!-- actions opening views on models -->
+
+    <record model="ir.actions.act_window" id="tasks_gonzalo.action_technology">
+      <field name="name">Tecnologías</field>
+      <field name="res_model">tasks_gonzalo.technology</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+
+  </data>
+</odoo>

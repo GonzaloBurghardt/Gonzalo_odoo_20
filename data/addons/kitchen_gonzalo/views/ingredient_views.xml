@@ -1,0 +1,12 @@
+<odoo>
+  <data>
+    
+    <record model="ir.actions.act_window" id="ingredient_action">
+      <field name="name">Ingredientes</field>
+      <field name="res_model">kitchen_gonzalo.ingredient</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+  </data>
+</odoo>

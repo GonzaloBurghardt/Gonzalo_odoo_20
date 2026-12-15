@@ -1,0 +1,16 @@
+<odoo>
+  <data>
+
+    <!-- Top menu item -->
+    <menuitem name="tasks_gonzalo" id="tasks_gonzalo.menu_root" sequence="-1"/>
+
+    <!-- menu categories -->
+    <menuitem name="Gestión" id="tasks_gonzalo.menu_1" parent="tasks_gonzalo.menu_root"/>
+
+    <!-- actions -->
+    <menuitem name="Tareas" id="tasks_gonzalo.menu_1_list" parent="tasks_gonzalo.menu_1" action="tasks_gonzalo.action_window"/>
+    <menuitem name="Sprints" id="tasks_gonzalo.menu_2_sprint" parent="tasks_gonzalo.menu_1" action="tasks_gonzalo.action_sprint"/>
+    <menuitem name="Tecnologías" id="tasks_gonzalo.menu_2_technology" parent="tasks_gonzalo.menu_1" action="tasks_gonzalo.action_technology"/>
+
+  </data>
+</odoo>
