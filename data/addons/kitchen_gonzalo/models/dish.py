@@ -1,4 +1,9 @@
+import logging
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
+
+
+_logger = logging.getLogger(__name__)
 
 
 class Dish(models.Model):
@@ -11,11 +16,20 @@ class Dish(models.Model):
     preparation_time = fields.Integer(string= "Tiempo de preparación (minutos)")
     available = fields.Boolean(string= "Disponible")
 
+
+    def _default_category(self):
+        categoria = self.env['kitchen_gonzalo.category'].search([('name', '=', 'Sin Clasificar')], limit=1)
+        if not categoria:
+            _logger.warning("No existe la categoría 'Sin Clasificar'.")
+        return categoria
+
+
     category_id = fields.Many2one(
         'kitchen_gonzalo.category',
         string="Categoría",
         ondelete='set null',
-        help="Categoría a la que pertenece este plato"
+        help="Categoría a la que pertenece este plato",
+        default=_default_category
     )
 
     menu_ids = fields.Many2many(
@@ -81,3 +95,25 @@ class Dish(models.Model):
             else:
                 dish.final_price = 0.0
 
+
+    @api.constrains('price')
+    def _check_price(self):
+        for dish in self:
+            if dish.price <= 0:
+                
+                raise ValidationError("El precio del plato no puede ser negativo o cero.")
+            
+
+    @api.constrains('preparation_time')
+    def _check_preparation_time(self):
+        for dish in self:
+            if dish.preparation_time and not 0 <= dish.preparation_time <= 240:
+                raise ValidationError("El tiempo de preparación del plato debe estar entre 0 y 240 minutos.")
+
+    @api.constrains('discount')
+    def _check_discount(self):
+        for dish in self:
+            if dish.discount and not 0 <= dish.discount <= 100:
+                raise ValidationError("El descuento del plato debe estar entre 0 y 100%.")
+
+    

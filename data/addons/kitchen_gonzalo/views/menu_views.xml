@@ -23,6 +23,11 @@
               <field name="name"/>
               <field name="description"/>
               <field name="total_price"/>
+              <field name="user_id"/>
+              <field name="start_date"/>
+              <field name="end_date"/>
+              <field name="menu_type"/>
+              <field name="dish_ids" widget="many2many_tags"/>
             </group>
           </sheet>
         </form>
